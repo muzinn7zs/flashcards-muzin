@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f7f5;
+  color: #1b262c;
+  padding: 24px;
+}
+
+/* Cabeçalho e pseudoclasses de link */
+.cabecalho {
+  background-color: #0f5132;
+  color: #ffffff;
+  padding: 20px 24px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.cabecalho-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  margin-left: 16px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.cabecalho-link:hover {
+  text-decoration: underline;
+}
+
+.cabecalho-link:focus {
+  color: #ffe8d6;
+  outline: 2px solid #ffe8d6;
+  outline-offset: 2px;
+}
+
+.cabecalho-link:active {
+  color: #ffd1a6;
+}
+
+.cabecalho-link:visited {
+  color: #ffd1a6;
+}
+
+/* Layout em Flexbox da seção de cards */
+.cartoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+/* Container do card com perspectiva 3D */
+.cartao {
+  width: 280px;
+  height: 360px;
+  perspective: 1000px;
+}
+
+/* Parte interna que gira em 3D */
+.cartao-interno {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+/* Gira o card ao passar o mouse ou focar um elemento interno */
+.cartao:hover .cartao-interno,
+.cartao:focus-within .cartao-interno {
+  transform: rotateY(180deg);
+}
+
+/* Frente e verso sobrepostos */
+.cartao-frente,
+.cartao-verso {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  backface-visibility: hidden;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Estilo da frente */
+.cartao-frente {
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.cartao-frente img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cartao-frente h2 {
+  font-size: 1.2rem;
+  color: #0f5132;
+}
+
+.saiba-mais {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #198754;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.saiba-mais:hover {
+  background-color: #146c43;
+}
+
+.saiba-mais:focus {
+  outline: 3px solid #0f5132;
+  outline-offset: 2px;
+}
+
+.saiba-mais:active {
+  background-color: #0f5132;
+}
+
+/* Estilo do verso (rotacionado 180deg) */
+.cartao-verso {
+  background-color: #0f5132;
+  color: #ffffff;
+  transform: rotateY(180deg);
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.cartao-verso h3 {
+  font-size: 1.15rem;
+  color: #ffe8d6;
+}
+
+.cartao-verso p {
+  line-height: 1.5;
+  font-size: 0.98rem;
+}
